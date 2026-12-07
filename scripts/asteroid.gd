@@ -2,7 +2,8 @@ extends Area2D
 
 var animated_sprite_2d: AnimatedSprite2D
 var max_frame := 3
-signal collision
+signal ship_collision
+signal split
 
 
 func spawn_random_aster() -> void:
@@ -18,11 +19,13 @@ func treat_collision() -> void:
 	apply_scale(Vector2(0.5, 0.5))
 	if curr_frame == 0:
 		animated_sprite_2d.frame = 2
+		split.emit()
 	elif curr_frame == max_frame:
 		queue_free()
 	else:
 		animated_sprite_2d.frame += 1
-	collision.emit()
+		split.emit()
+	
 
 
 # Called when the node enters the scene tree for the first time.
@@ -42,3 +45,4 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	treat_collision()
+	ship_collision.emit()
