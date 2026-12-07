@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b5urm6gxnnhpk"]
+
+[ext_resource type="Script" uid="uid://8x2krxl8p0i" path="res://scripts/asteroid.gd" id="1_6mo6b"]
+[ext_resource type="Texture2D" uid="uid://b5nh2m0nkipav" path="res://assets/asteroids.png" id="1_akfqu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mo6b"]
+atlas = ExtResource("1_akfqu")
+region = Rect2(0, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4se3"]
+atlas = ExtResource("1_akfqu")
+region = Rect2(18, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnq5b"]
+atlas = ExtResource("1_akfqu")
+region = Rect2(36, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwrvu"]
+atlas = ExtResource("1_akfqu")
+region = Rect2(54, 0, 18, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fj065"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mo6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4se3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pnq5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwrvu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jovh"]
+size = Vector2(16, 14)
+
+[node name="Asteroid" type="Area2D" unique_id=1629066511]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("1_6mo6b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2015246879]
+sprite_frames = SubResource("SpriteFrames_fj065")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=948107102]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0jovh")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

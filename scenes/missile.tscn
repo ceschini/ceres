@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b5xlfj1fqru1j"]
+
+[ext_resource type="Script" uid="uid://dq1gihe2ursob" path="res://scenes/missile.gd" id="1_6cx5e"]
+[ext_resource type="Texture2D" uid="uid://df3x426dprid2" path="res://assets/missile.png" id="1_np454"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2rusf"]
+size = Vector2(1, 1)
+
+[node name="Missile" type="Area2D" unique_id=2055520738]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_6cx5e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1963844386]
+texture = ExtResource("1_np454")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=973441857]
+shape = SubResource("RectangleShape2D_2rusf")

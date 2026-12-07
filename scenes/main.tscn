@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c1ififue0y4r6"]
+
+[ext_resource type="Script" uid="uid://da668d0h8vkyf" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://tmqhw8jscy7d" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://b5urm6gxnnhpk" path="res://scenes/asteroid.tscn" id="3_sugp2"]
+
+[node name="Main" type="Node" unique_id=2048974010]
+script = ExtResource("1_0wfyh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1979630757]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="player" parent="." unique_id=1306456868 instance=ExtResource("1_o5qli")]
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1729837267]
+position = Vector2(960, 540)
+
+[node name="Asteroid" parent="." unique_id=1629066511 instance=ExtResource("3_sugp2")]
+position = Vector2(819, 526)
+scale = Vector2(10, 10)
+
+[connection signal="power" from="player" to="." method="_on_player_power"]
