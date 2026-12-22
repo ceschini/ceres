@@ -12,7 +12,7 @@ func _ready() -> void:
 	print(screen_size)
 	new_game()
 
-func _physics_process(delta:float) -> void:
+func _physics_process(_delta:float) -> void:
 	manage_player_bounds()
 
 func new_game() -> void:
@@ -35,3 +35,13 @@ func _on_player_power() -> void:
 		randx = randf_range(0, screen_size[0])
 		randy = randf_range(0, screen_size[1])
 		player.global_position = Vector2(randx, randy)
+
+
+func _on_asteroid_ship_collision() -> void:
+	# Aumentar pontos
+	pass # Replace with function body.
+
+
+func _on_player_hit() -> void:
+	# Tirar uma vida
+	pass # Replace with function body.

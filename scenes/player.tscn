@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bgyob5yi42nrn" path="res://assets/ship.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cehqoff77awo4" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://byvwuig6llnkk" path="res://assets/explosion.png" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -127,6 +128,35 @@ animations = [{
 radius = 3.0
 height = 6.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i4ail"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="player" type="CharacterBody2D" unique_id=1306456868]
 scale = Vector2(10, 10)
 collision_layer = 2
@@ -151,5 +181,14 @@ position = Vector2(-0.50000024, -4)
 wait_time = 5.0
 one_shot = true
 
+[node name="ExplosionSprite2D" type="AnimatedSprite2D" parent="." unique_id=830205974]
+visible = false
+sprite_frames = SubResource("SpriteFrames_i4ail")
+
+[node name="ExplosionTimer" type="Timer" parent="." unique_id=1306632258]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]
 [connection signal="timeout" from="PowerTimer" to="." method="_on_power_timer_timeout"]
+[connection signal="timeout" from="ExplosionTimer" to="." method="_on_explosion_timer_timeout"]

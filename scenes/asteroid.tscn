@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8x2krxl8p0i" path="res://scripts/asteroid.gd" id="1_6mo6b"]
 [ext_resource type="Texture2D" uid="uid://b5nh2m0nkipav" path="res://assets/asteroids.png" id="1_akfqu"]
+[ext_resource type="Texture2D" uid="uid://byvwuig6llnkk" path="res://assets/explosion.png" id="3_t4se3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6mo6b"]
 atlas = ExtResource("1_akfqu")
@@ -42,6 +43,35 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0jovh"]
 size = Vector2(16, 14)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jovh"]
+atlas = ExtResource("3_t4se3")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkwpv"]
+atlas = ExtResource("3_t4se3")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1lus"]
+atlas = ExtResource("3_t4se3")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6mo6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jovh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkwpv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1lus")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Asteroid" type="Area2D" unique_id=1629066511]
 collision_layer = 8
 collision_mask = 6
@@ -54,5 +84,14 @@ sprite_frames = SubResource("SpriteFrames_fj065")
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_0jovh")
 
+[node name="ExplosionSprite2D" type="AnimatedSprite2D" parent="." unique_id=1596234207]
+visible = false
+sprite_frames = SubResource("SpriteFrames_6mo6b")
+
+[node name="ExplosionTimer" type="Timer" parent="." unique_id=2098242915]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ExplosionTimer" to="." method="_on_explosion_timer_timeout"]

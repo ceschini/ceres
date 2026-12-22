@@ -25,4 +25,6 @@ position = Vector2(960, 540)
 position = Vector2(819, 526)
 scale = Vector2(10, 10)
 
+[connection signal="hit" from="player" to="." method="_on_player_hit"]
 [connection signal="power" from="player" to="." method="_on_player_power"]
+[connection signal="ship_collision" from="Asteroid" to="player" method="_on_asteroid_ship_collision"]
