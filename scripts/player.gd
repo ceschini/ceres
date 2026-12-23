@@ -2,8 +2,6 @@ extends CharacterBody2D
 
 const MAX_SPEED := 600.0
 var acceleration := 15.0
-var animated_sprite_2d: AnimatedSprite2D
-var explosion_sprite: AnimatedSprite2D
 var max_frame: int
 var can_rotate := true
 var can_power := true
@@ -11,11 +9,12 @@ var pointer_arr: Array[Vector2]
 var fpointer: Marker2D
 var direction
 signal power
-signal hit
+@onready var explosion_sprite_2d: AnimatedSprite2D = $ExplosionSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 
 func _ready() -> void:
 	animated_sprite_2d = $AnimatedSprite2D
-	explosion_sprite = $ExplosionSprite2D
 	max_frame = animated_sprite_2d.frame
 	fpointer = $FrontalPointer
 	hide()
@@ -116,16 +115,13 @@ func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
 
 
-func _on_asteroid_ship_collision() -> void:
-	$AnimatedSprite2D.hide()
-	var rng := RandomNumberGenerator.new()
-	var exp_frame = rng.randi_range(0, 2)
-	explosion_sprite.frame = exp_frame
-	explosion_sprite.show()
+func explode() -> void:
+	animated_sprite_2d.hide()
+	explosion_sprite_2d.show()
+	explosion_sprite_2d.play()
 	$ExplosionTimer.start()
 	$CollisionShape2D.set_deferred("disabled", true)
-
+	# TODO: preciso fazer o player parar de atirar quando explode (ele só tá invisível)
 
 func _on_explosion_timer_timeout() -> void:
-	hide()
-	hit.emit()
+	explosion_sprite_2d.hide()

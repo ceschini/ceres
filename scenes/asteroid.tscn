@@ -67,9 +67,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x1lus")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
-"speed": 5.0
+"speed": 20.0
 }]
 
 [node name="Asteroid" type="Area2D" unique_id=1629066511]
@@ -89,7 +89,7 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_6mo6b")
 
 [node name="ExplosionTimer" type="Timer" parent="." unique_id=2098242915]
-wait_time = 0.5
+wait_time = 0.3
 one_shot = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
